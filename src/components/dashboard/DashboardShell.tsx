@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 
-export type NavItem = { to: string; label: string; icon: LucideIcon; exact?: boolean };
+export type NavItem = { to: LinkProps["to"] & string; label: string; icon: LucideIcon; exact?: boolean };
 export type NavGroup = { title?: string; items: NavItem[] };
 
 export function DashboardShell({ title, groups, children }: { title: string; groups: NavGroup[]; children: ReactNode }) {
