@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
-async function assertSuperAdmin(supabase: { rpc: (fn: "is_super_admin", args: { _user_id: string }) => PromiseLike<{ data: boolean | null; error: unknown }> }, userId: string) {
+async function assertSuperAdmin(supabase: SupabaseClient<Database>, userId: string) {
   const { data, error } = await supabase.rpc("is_super_admin", { _user_id: userId });
   if (error || !data) throw new Error("Only the Super Admin can do this");
 }
