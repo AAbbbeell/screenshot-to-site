@@ -36,6 +36,11 @@ import { Route as AuthenticatedAdminInventoryRouteImport } from './routes/_authe
 import { Route as AuthenticatedOrderSuccessIdRouteImport } from './routes/_authenticated/order-success.$id'
 import { Route as AuthenticatedAccountOrdersIndexRouteImport } from './routes/_authenticated/account.orders.index'
 import { Route as AuthenticatedAccountOrdersIdRouteImport } from './routes/_authenticated/account.orders.$id'
+import { Route as AuthenticatedAdminSuperActivityRouteImport } from './routes/_authenticated/admin._super.activity'
+import { Route as AuthenticatedAdminSuperAdminsRouteImport } from './routes/_authenticated/admin._super.admins'
+import { Route as AuthenticatedAdminSuperAnalyticsRouteImport } from './routes/_authenticated/admin._super.analytics'
+import { Route as AuthenticatedAdminSuperCustomersRouteImport } from './routes/_authenticated/admin._super.customers'
+import { Route as AuthenticatedAdminSuperSettingsRouteImport } from './routes/_authenticated/admin._super.settings'
 import { Route as AuthenticatedAdminOrdersIndexRouteImport } from './routes/_authenticated/admin.orders.index'
 import { Route as AuthenticatedAdminOrdersIdRouteImport } from './routes/_authenticated/admin.orders.$id'
 import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
@@ -184,6 +189,36 @@ const AuthenticatedAccountOrdersIdRoute =
     path: '/orders/$id',
     getParentRoute: () => AuthenticatedAccountRoute,
   } as any)
+const AuthenticatedAdminSuperActivityRoute =
+  AuthenticatedAdminSuperActivityRouteImport.update({
+    id: '/activity',
+    path: '/activity',
+    getParentRoute: () => AuthenticatedAdminSuperRoute,
+  } as any)
+const AuthenticatedAdminSuperAdminsRoute =
+  AuthenticatedAdminSuperAdminsRouteImport.update({
+    id: '/admins',
+    path: '/admins',
+    getParentRoute: () => AuthenticatedAdminSuperRoute,
+  } as any)
+const AuthenticatedAdminSuperAnalyticsRoute =
+  AuthenticatedAdminSuperAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => AuthenticatedAdminSuperRoute,
+  } as any)
+const AuthenticatedAdminSuperCustomersRoute =
+  AuthenticatedAdminSuperCustomersRouteImport.update({
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => AuthenticatedAdminSuperRoute,
+  } as any)
+const AuthenticatedAdminSuperSettingsRoute =
+  AuthenticatedAdminSuperSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminSuperRoute,
+  } as any)
 const AuthenticatedAdminOrdersIndexRoute =
   AuthenticatedAdminOrdersIndexRouteImport.update({
     id: '/orders/',
@@ -240,6 +275,11 @@ export interface FileRoutesByFullPath {
   '/account/': typeof AuthenticatedAccountIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/account/orders/$id': typeof AuthenticatedAccountOrdersIdRoute
+  '/admin/activity': typeof AuthenticatedAdminSuperActivityRoute
+  '/admin/admins': typeof AuthenticatedAdminSuperAdminsRoute
+  '/admin/analytics': typeof AuthenticatedAdminSuperAnalyticsRoute
+  '/admin/customers': typeof AuthenticatedAdminSuperCustomersRoute
+  '/admin/settings': typeof AuthenticatedAdminSuperSettingsRoute
   '/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
   '/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
   '/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
@@ -270,6 +310,11 @@ export interface FileRoutesByTo {
   '/order-success/$id': typeof AuthenticatedOrderSuccessIdRoute
   '/account': typeof AuthenticatedAccountIndexRoute
   '/account/orders/$id': typeof AuthenticatedAccountOrdersIdRoute
+  '/admin/activity': typeof AuthenticatedAdminSuperActivityRoute
+  '/admin/admins': typeof AuthenticatedAdminSuperAdminsRoute
+  '/admin/analytics': typeof AuthenticatedAdminSuperAnalyticsRoute
+  '/admin/customers': typeof AuthenticatedAdminSuperCustomersRoute
+  '/admin/settings': typeof AuthenticatedAdminSuperSettingsRoute
   '/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
   '/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
   '/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
@@ -298,13 +343,18 @@ export interface FileRoutesById {
   '/_authenticated/account/addresses': typeof AuthenticatedAccountAddressesRoute
   '/_authenticated/account/notifications': typeof AuthenticatedAccountNotificationsRoute
   '/_authenticated/account/profile': typeof AuthenticatedAccountProfileRoute
-  '/_authenticated/admin/_super': typeof AuthenticatedAdminSuperRoute
+  '/_authenticated/admin/_super': typeof AuthenticatedAdminSuperRouteWithChildren
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/inventory': typeof AuthenticatedAdminInventoryRoute
   '/_authenticated/order-success/$id': typeof AuthenticatedOrderSuccessIdRoute
   '/_authenticated/account/': typeof AuthenticatedAccountIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/account/orders/$id': typeof AuthenticatedAccountOrdersIdRoute
+  '/_authenticated/admin/_super/activity': typeof AuthenticatedAdminSuperActivityRoute
+  '/_authenticated/admin/_super/admins': typeof AuthenticatedAdminSuperAdminsRoute
+  '/_authenticated/admin/_super/analytics': typeof AuthenticatedAdminSuperAnalyticsRoute
+  '/_authenticated/admin/_super/customers': typeof AuthenticatedAdminSuperCustomersRoute
+  '/_authenticated/admin/_super/settings': typeof AuthenticatedAdminSuperSettingsRoute
   '/_authenticated/admin/orders/$id': typeof AuthenticatedAdminOrdersIdRoute
   '/_authenticated/admin/products/$id': typeof AuthenticatedAdminProductsIdRoute
   '/_authenticated/admin/products/new': typeof AuthenticatedAdminProductsNewRoute
@@ -339,6 +389,11 @@ export interface FileRouteTypes {
     | '/account/'
     | '/admin/'
     | '/account/orders/$id'
+    | '/admin/activity'
+    | '/admin/admins'
+    | '/admin/analytics'
+    | '/admin/customers'
+    | '/admin/settings'
     | '/admin/orders/$id'
     | '/admin/products/$id'
     | '/admin/products/new'
@@ -369,6 +424,11 @@ export interface FileRouteTypes {
     | '/order-success/$id'
     | '/account'
     | '/account/orders/$id'
+    | '/admin/activity'
+    | '/admin/admins'
+    | '/admin/analytics'
+    | '/admin/customers'
+    | '/admin/settings'
     | '/admin/orders/$id'
     | '/admin/products/$id'
     | '/admin/products/new'
@@ -403,6 +463,11 @@ export interface FileRouteTypes {
     | '/_authenticated/account/'
     | '/_authenticated/admin/'
     | '/_authenticated/account/orders/$id'
+    | '/_authenticated/admin/_super/activity'
+    | '/_authenticated/admin/_super/admins'
+    | '/_authenticated/admin/_super/analytics'
+    | '/_authenticated/admin/_super/customers'
+    | '/_authenticated/admin/_super/settings'
     | '/_authenticated/admin/orders/$id'
     | '/_authenticated/admin/products/$id'
     | '/_authenticated/admin/products/new'
@@ -616,6 +681,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountOrdersIdRouteImport
       parentRoute: typeof AuthenticatedAccountRoute
     }
+    '/_authenticated/admin/_super/activity': {
+      id: '/_authenticated/admin/_super/activity'
+      path: '/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AuthenticatedAdminSuperActivityRouteImport
+      parentRoute: typeof AuthenticatedAdminSuperRoute
+    }
+    '/_authenticated/admin/_super/admins': {
+      id: '/_authenticated/admin/_super/admins'
+      path: '/admins'
+      fullPath: '/admin/admins'
+      preLoaderRoute: typeof AuthenticatedAdminSuperAdminsRouteImport
+      parentRoute: typeof AuthenticatedAdminSuperRoute
+    }
+    '/_authenticated/admin/_super/analytics': {
+      id: '/_authenticated/admin/_super/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AuthenticatedAdminSuperAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedAdminSuperRoute
+    }
+    '/_authenticated/admin/_super/customers': {
+      id: '/_authenticated/admin/_super/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AuthenticatedAdminSuperCustomersRouteImport
+      parentRoute: typeof AuthenticatedAdminSuperRoute
+    }
+    '/_authenticated/admin/_super/settings': {
+      id: '/_authenticated/admin/_super/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSuperSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminSuperRoute
+    }
     '/_authenticated/admin/orders/': {
       id: '/_authenticated/admin/orders/'
       path: '/orders'
@@ -676,8 +776,32 @@ const AuthenticatedAccountRouteChildren: AuthenticatedAccountRouteChildren = {
 const AuthenticatedAccountRouteWithChildren =
   AuthenticatedAccountRoute._addFileChildren(AuthenticatedAccountRouteChildren)
 
+interface AuthenticatedAdminSuperRouteChildren {
+  AuthenticatedAdminSuperActivityRoute: typeof AuthenticatedAdminSuperActivityRoute
+  AuthenticatedAdminSuperAdminsRoute: typeof AuthenticatedAdminSuperAdminsRoute
+  AuthenticatedAdminSuperAnalyticsRoute: typeof AuthenticatedAdminSuperAnalyticsRoute
+  AuthenticatedAdminSuperCustomersRoute: typeof AuthenticatedAdminSuperCustomersRoute
+  AuthenticatedAdminSuperSettingsRoute: typeof AuthenticatedAdminSuperSettingsRoute
+}
+
+const AuthenticatedAdminSuperRouteChildren: AuthenticatedAdminSuperRouteChildren =
+  {
+    AuthenticatedAdminSuperActivityRoute: AuthenticatedAdminSuperActivityRoute,
+    AuthenticatedAdminSuperAdminsRoute: AuthenticatedAdminSuperAdminsRoute,
+    AuthenticatedAdminSuperAnalyticsRoute:
+      AuthenticatedAdminSuperAnalyticsRoute,
+    AuthenticatedAdminSuperCustomersRoute:
+      AuthenticatedAdminSuperCustomersRoute,
+    AuthenticatedAdminSuperSettingsRoute: AuthenticatedAdminSuperSettingsRoute,
+  }
+
+const AuthenticatedAdminSuperRouteWithChildren =
+  AuthenticatedAdminSuperRoute._addFileChildren(
+    AuthenticatedAdminSuperRouteChildren,
+  )
+
 interface AuthenticatedAdminRouteChildren {
-  AuthenticatedAdminSuperRoute: typeof AuthenticatedAdminSuperRoute
+  AuthenticatedAdminSuperRoute: typeof AuthenticatedAdminSuperRouteWithChildren
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
   AuthenticatedAdminInventoryRoute: typeof AuthenticatedAdminInventoryRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -689,7 +813,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
-  AuthenticatedAdminSuperRoute: AuthenticatedAdminSuperRoute,
+  AuthenticatedAdminSuperRoute: AuthenticatedAdminSuperRouteWithChildren,
   AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
   AuthenticatedAdminInventoryRoute: AuthenticatedAdminInventoryRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
