@@ -38,7 +38,7 @@ function AdminOrder() {
     setBusy(true);
     const { error } = await supabase.rpc("update_order_status", { _order_id: id, _status: next, _note: note });
     setBusy(false);
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success(`Order marked ${next}`);
     setNext("");
     setNote("");

@@ -26,7 +26,7 @@ function MyOrder() {
 
   const cancel = async () => {
     const { error } = await supabase.rpc("cancel_my_order", { _order_id: id });
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success("Order cancelled");
     qc.invalidateQueries({ queryKey: ["order-bundle", id] });
     qc.invalidateQueries({ queryKey: ["my-orders"] });

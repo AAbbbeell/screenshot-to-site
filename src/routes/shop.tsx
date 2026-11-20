@@ -15,13 +15,13 @@ import { SHOP_PAGE_SIZE, type ShopFilters } from "@/lib/catalog.functions";
 import { cn } from "@/lib/utils";
 
 type ShopSearchInput = {
-  q?: string;
-  category?: string;
-  min?: number;
-  max?: number;
-  inStock?: boolean;
-  sort?: ShopFilters["sort"];
-  page?: number;
+  q?: string | undefined;
+  category?: string | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  inStock?: boolean | undefined;
+  sort?: ShopFilters["sort"] | undefined;
+  page?: number | undefined;
 };
 
 function num(v: unknown): number | undefined {
@@ -32,14 +32,14 @@ function num(v: unknown): number | undefined {
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: ShopSearchInput & SearchSchemaInput): ShopFilters => {
     const raw = s as Record<string, unknown>;
-    const sort = ["newest", "price-asc", "price-desc", "name"].includes(String(raw.sort)) ? (raw.sort as ShopFilters["sort"]) : undefined;
-    const page = num(raw.page);
+    const sort = ["newest", "price-asc", "price-desc", "name"].includes(String(raw["sort"])) ? (raw["sort"] as ShopFilters["sort"]) : undefined;
+    const page = num(raw["page"]);
     return {
-      q: typeof raw.q === "string" && raw.q.trim() ? raw.q.trim().slice(0, 100) : undefined,
-      category: typeof raw.category === "string" && raw.category ? raw.category.slice(0, 80) : undefined,
-      min: num(raw.min),
-      max: num(raw.max),
-      inStock: raw.inStock === true || raw.inStock === "true" ? true : undefined,
+      q: typeof raw["q"] === "string" && raw["q"].trim() ? raw["q"].trim().slice(0, 100) : undefined,
+      category: typeof raw["category"] === "string" && raw["category"] ? raw["category"].slice(0, 80) : undefined,
+      min: num(raw["min"]),
+      max: num(raw["max"]),
+      inStock: raw["inStock"] === true || raw["inStock"] === "true" ? true : undefined,
       sort,
       page: page && page >= 1 ? Math.floor(page) : undefined,
     };

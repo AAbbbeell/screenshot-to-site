@@ -11,7 +11,7 @@ import { AuthCard, OrDivider, SocialButtons } from "@/components/auth/SocialButt
 import { safeRedirect, useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: { redirect?: string } & SearchSchemaInput) => ({
+  validateSearch: (s: { redirect?: string | undefined } & SearchSchemaInput) => ({
     redirect: typeof s.redirect === "string" ? s.redirect : undefined,
   }),
   head: () => ({
@@ -84,7 +84,7 @@ function Login() {
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>
           <Input id="email" name="email" type="email" autoComplete="email" />
-          {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+          {errors["email"] && <p className="text-xs text-destructive">{errors["email"]}</p>}
         </div>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
@@ -92,7 +92,7 @@ function Login() {
             <Link to="/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</Link>
           </div>
           <Input id="password" name="password" type="password" autoComplete="current-password" />
-          {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
+          {errors["password"] && <p className="text-xs text-destructive">{errors["password"]}</p>}
         </div>
         <Button type="submit" variant="ink" className="h-10 w-full" disabled={busy}>
           {busy && <Loader2 className="animate-spin" />} Sign in

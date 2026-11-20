@@ -69,7 +69,7 @@ export function ProductEditor({ product }: { product?: Product }) {
 
   const onFiles = async (files: FileList | null) => {
     if (!files?.length) return;
-    if (f.images.length + files.length > 8) return toast.error("Up to 8 images per product");
+    if (f.images.length + files.length > 8) { toast.error("Up to 8 images per product"); return; }
     setUploading(true);
     try {
       const urls: string[] = [];

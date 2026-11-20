@@ -81,7 +81,7 @@ function Checkout() {
       toast.error("Please check your delivery details");
       return;
     }
-    if (notes.length > 500) return toast.error("Notes must be 500 characters or fewer");
+    if (notes.length > 500) { toast.error("Notes must be 500 characters or fewer"); return; }
     setErrors({});
     setBusy(true);
     try {

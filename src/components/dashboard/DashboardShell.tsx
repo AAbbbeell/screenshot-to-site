@@ -18,7 +18,7 @@ export function DashboardShell({ title, groups, children }: { title: string; gro
               <Link
                 key={item.to}
                 to={item.to}
-                activeOptions={{ exact: item.exact }}
+                activeOptions={{ exact: item.exact ?? false }}
                 className="flex shrink-0 items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-sm"
                 activeProps={{ className: "bg-ink text-ink-foreground border-transparent" }}
               >
@@ -35,7 +35,7 @@ export function DashboardShell({ title, groups, children }: { title: string; gro
                   <Link
                     key={item.to}
                     to={item.to}
-                    activeOptions={{ exact: item.exact }}
+                    activeOptions={{ exact: item.exact ?? false }}
                     className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
                     activeProps={{ className: "bg-card text-foreground shadow-soft" }}
                   >
@@ -65,7 +65,7 @@ export function PageTitle({ title, description, actions }: { title: string; desc
   );
 }
 
-export function StatCard({ label, value, icon: Icon, hint }: { label: string; value: ReactNode; icon: LucideIcon; hint?: string }) {
+export function StatCard({ label, value, icon: Icon, hint }: { label: string; value: ReactNode; icon: LucideIcon; hint?: string | undefined }) {
   return (
     <div className="surface p-5">
       <div className="flex items-center justify-between">

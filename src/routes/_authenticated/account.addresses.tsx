@@ -68,7 +68,7 @@ function Addresses() {
 
   const act = async (fn: () => PromiseLike<{ error: unknown }>, msg: string) => {
     const { error } = await fn();
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success(msg);
     qc.invalidateQueries({ queryKey: key });
   };

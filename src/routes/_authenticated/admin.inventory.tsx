@@ -28,11 +28,11 @@ function StockRow({ p, threshold }: { p: Product; threshold: number }) {
   const dirty = value !== String(p.stock);
   const save = async () => {
     const n = Number(value);
-    if (!Number.isInteger(n) || n < 0 || n > 1_000_000) return toast.error("Enter a whole number of 0 or more");
+    if (!Number.isInteger(n) || n < 0 || n > 1_000_000) { toast.error("Enter a whole number of 0 or more"); return; }
     setBusy(true);
     const { error } = await supabase.from("products").update({ stock: n }).eq("id", p.id);
     setBusy(false);
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success(`Stock updated for ${p.name}`);
     qc.invalidateQueries({ queryKey: ["inventory"] });
     qc.invalidateQueries({ queryKey: ["admin-stats"] });

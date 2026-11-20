@@ -38,12 +38,12 @@ function Forgot() {
             e.preventDefault();
             const email = String(new FormData(e.currentTarget).get("email") ?? "");
             const r = z.string().trim().email().safeParse(email);
-            if (!r.success) return setError("Enter a valid email");
+            if (!r.success) { setError("Enter a valid email"); return; }
             setError("");
             setBusy(true);
             const { error: err } = await supabase.auth.resetPasswordForEmail(r.data, { redirectTo: `${window.location.origin}/reset-password` });
             setBusy(false);
-            if (err) return toast.error(err.message);
+            if (err) { toast.error(err.message); return; }
             setSent(true);
           }}
         >

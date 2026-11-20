@@ -51,18 +51,18 @@ function Categories() {
   };
   const save = async () => {
     const r = schema.safeParse(form);
-    if (!r.success) return setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
+    if (!r.success) { setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message]))); return; }
     setBusy(true);
     const res = editing ? await supabase.from("categories").update(r.data).eq("id", editing.id) : await supabase.from("categories").insert(r.data);
     setBusy(false);
-    if (res.error) return toast.error(res.error.code === "23505" ? "A category with that web address already exists" : res.error.message);
+    if (res.error) { toast.error(res.error.code === "23505" ? "A category with that web address already exists" : res.error.message); return; }
     toast.success(editing ? "Category updated" : "Category created");
     setOpen(false);
     refresh();
   };
   const remove = async (id: string) => {
     const { error } = await supabase.from("categories").delete().eq("id", id);
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success("Category deleted");
     refresh();
   };

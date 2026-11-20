@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable";
 import { safeRedirect } from "@/lib/auth";
 
-export function SocialButtons({ redirect }: { redirect?: string }) {
+export function SocialButtons({ redirect }: { redirect?: string | undefined }) {
   const go = async (provider: "google" | "lovable") => {
     const target = safeRedirect(redirect);
     sessionStorage.setItem("post_auth_redirect", target);

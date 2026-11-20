@@ -43,13 +43,13 @@ function AdminProducts() {
   };
   const archive = async (id: string) => {
     const { error } = await supabase.from("products").update({ status: "archived" }).eq("id", id);
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success("Product archived");
     refresh();
   };
   const remove = async (id: string) => {
     const { error } = await supabase.from("products").delete().eq("id", id);
-    if (error) return toast.error(errorMessage(error));
+    if (error) { toast.error(errorMessage(error)); return; }
     toast.success("Product deleted");
     refresh();
   };

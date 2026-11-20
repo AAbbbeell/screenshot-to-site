@@ -49,13 +49,13 @@ function Reset() {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
             const password = String(fd.get("password") ?? "");
-            if (password.length < 8) return setError("Use at least 8 characters");
-            if (password !== fd.get("confirm")) return setError("Passwords don't match");
+            if (password.length < 8) { setError("Use at least 8 characters"); return; }
+            if (password !== fd.get("confirm")) { setError("Passwords don't match"); return; }
             setError("");
             setBusy(true);
             const { error: err } = await supabase.auth.updateUser({ password });
             setBusy(false);
-            if (err) return toast.error(err.message);
+            if (err) { toast.error(err.message); return; }
             toast.success("Password updated");
             navigate({ to: "/account" });
           }}

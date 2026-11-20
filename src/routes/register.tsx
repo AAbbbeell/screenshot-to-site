@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AuthCard, OrDivider, SocialButtons } from "@/components/auth/SocialButtons";
 
 export const Route = createFileRoute("/register")({
-  validateSearch: (s: { redirect?: string } & SearchSchemaInput) => ({
+  validateSearch: (s: { redirect?: string | undefined } & SearchSchemaInput) => ({
     redirect: typeof s.redirect === "string" ? s.redirect : undefined,
   }),
   head: () => ({
@@ -88,22 +88,22 @@ function Register() {
         <div className="space-y-1.5">
           <Label htmlFor="full_name">Full name</Label>
           <Input id="full_name" name="full_name" autoComplete="name" maxLength={120} />
-          {errors.full_name && <p className="text-xs text-destructive">{errors.full_name}</p>}
+          {errors["full_name"] && <p className="text-xs text-destructive">{errors["full_name"]}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>
           <Input id="email" name="email" type="email" autoComplete="email" maxLength={255} />
-          {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+          {errors["email"] && <p className="text-xs text-destructive">{errors["email"]}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="password">Password</Label>
           <Input id="password" name="password" type="password" autoComplete="new-password" />
-          {errors.password && <p className="text-xs text-destructive">{errors.password}</p>}
+          {errors["password"] && <p className="text-xs text-destructive">{errors["password"]}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="confirm">Confirm password</Label>
           <Input id="confirm" name="confirm" type="password" autoComplete="new-password" />
-          {errors.confirm && <p className="text-xs text-destructive">{errors.confirm}</p>}
+          {errors["confirm"] && <p className="text-xs text-destructive">{errors["confirm"]}</p>}
         </div>
         <Button type="submit" variant="ink" className="h-10 w-full" disabled={busy}>
           {busy && <Loader2 className="animate-spin" />} Create account

@@ -42,12 +42,12 @@ function ProfilePage() {
         onSubmit={async (e) => {
           e.preventDefault();
           const r = schema.safeParse(form);
-          if (!r.success) return setErrors(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message])));
+          if (!r.success) { setErrors(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message]))); return; }
           setErrors({});
           setBusy(true);
           const { error } = await supabase.from("profiles").update({ full_name: r.data.full_name, phone: r.data.phone || null }).eq("id", user!.id);
           setBusy(false);
-          if (error) return toast.error(error.message);
+          if (error) { toast.error(error.message); return; }
           toast.success("Profile updated");
           qc.invalidateQueries({ queryKey: ["profile", user?.id] });
         }}
@@ -59,12 +59,12 @@ function ProfilePage() {
         <div className="space-y-1.5">
           <Label htmlFor="full_name">Full name</Label>
           <Input id="full_name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} maxLength={120} />
-          {errors.full_name && <p className="text-xs text-destructive">{errors.full_name}</p>}
+          {errors["full_name"] && <p className="text-xs text-destructive">{errors["full_name"]}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="phone">Phone</Label>
           <Input id="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} inputMode="tel" maxLength={20} />
-          {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+          {errors["phone"] && <p className="text-xs text-destructive">{errors["phone"]}</p>}
         </div>
         <Button type="submit" variant="ink" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Save changes</Button>
       </form>
@@ -73,11 +73,11 @@ function ProfilePage() {
         className="surface max-w-xl space-y-4 p-6"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (pw.next.length < 8) return toast.error("New password must be at least 8 characters");
+          if (pw.next.length < 8) { toast.error("New password must be at least 8 characters"); return; }
           setPwBusy(true);
           const { error } = await supabase.auth.updateUser({ password: pw.next, current_password: pw.current } as { password: string });
           setPwBusy(false);
-          if (error) return toast.error(error.message);
+          if (error) { toast.error(error.message); return; }
           toast.success("Password changed");
           setPw({ current: "", next: "" });
         }}

@@ -70,12 +70,12 @@ function Settings() {
         onSubmit={async (e) => {
           e.preventDefault();
           const r = schema.safeParse(f);
-          if (!r.success) return setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message])));
+          if (!r.success) { setErrors(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message]))); return; }
           setErrors({});
           setBusy(true);
           const { error } = await supabase.from("site_settings").update(r.data).eq("id", 1);
           setBusy(false);
-          if (error) return toast.error(error.message);
+          if (error) { toast.error(error.message); return; }
           toast.success("Settings saved");
           qc.invalidateQueries({ queryKey: ["settings"] });
         }}

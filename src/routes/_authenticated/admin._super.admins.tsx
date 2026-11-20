@@ -32,9 +32,9 @@ function Admins() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.full_name.trim().length < 2) return toast.error("Enter a name");
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) return toast.error("Enter a valid email");
-    if (form.password.length < 8) return toast.error("Password must be at least 8 characters");
+    if (form.full_name.trim().length < 2) { toast.error("Enter a name"); return; }
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) { toast.error("Enter a valid email"); return; }
+    if (form.password.length < 8) { toast.error("Password must be at least 8 characters"); return; }
     setBusy(true);
     try {
       await create({ data: form });
